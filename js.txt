@@ -1,0 +1,28 @@
+let alturas = [];
+let alturasMasculino = [];
+let contadorFeminino = 0;
+
+for (let i = 0; i < 15; i++) {
+    let altura = parseFloat(prompt(`Digite a altura da pessoa ${i + 1} em metros:`));
+    let genero = prompt("Digite o gênero (M/F):").trim().toUpperCase();
+
+    alturas.push(altura);
+
+    if (genero === "M") {
+        alturasMasculino.push(altura);
+    } else if (genero === "F") {
+        contadorFeminino++;
+    }
+}
+
+let maior = Math.max(...alturas);
+let menor = Math.min(...alturas);
+
+let media = alturasMasculino.length > 0 
+    ? alturasMasculino.reduce((acc, val) => acc + val, 0) / alturasMasculino.length 
+    : 0;
+
+console.log("Maior altura:", maior);
+console.log("Menor altura:", menor);
+console.log("Média de altura dos homens:", media);
+console.log("Número de mulheres:", contadorFeminino);
